@@ -1,0 +1,11 @@
+/* Add to App.css */
+.content-wrapper {
+  box-sizing: border-box;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.content-wrapper > * {
+  margin-left: 0;
+  margin-right: 0;
+}

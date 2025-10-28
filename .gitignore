@@ -1,0 +1,90 @@
+
+# === PYTHON / DJANGO ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+*.log
+*.pot
+*.pyc
+
+# Django specific
+/media/
+staticfiles/
+*.mo
+local_settings.py
+db.sqlite3
+.env
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+*.egg
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.so
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+nosetests.xml
+coverage.xml
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# === NODE / REACT ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build output
+build/
+dist/
+.cache/
+*.local
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
+
+# Misc
+.DS_Store
+Thumbs.db
+
+# === DOCKER ===
+*.pid
+*.seed
+docker-compose.override.yml
+*.bak
+
+# === OTHER ===
+# VSCode or JetBrains workspace configs
+.vscode/
+.idea/
+
+# System files
+*.tmp
+*.log

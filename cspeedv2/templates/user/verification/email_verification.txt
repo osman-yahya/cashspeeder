@@ -1,0 +1,17 @@
+E-posta Adresinizi Doğrulayın - feast.
+
+Merhaba {{ user.first_name|default:user.email }},
+
+feast'e hoş geldiniz! Hesabınızı aktifleştirmek için e-posta adresinizi doğrulamanız gerekmektedir.
+
+Aşağıdaki linke tıklayarak e-posta adresinizi doğrulayabilirsiniz:
+
+{{ verification_url }}
+
+ÖNEMLI: Bu doğrulama linki güvenlik nedeniyle 24 saat içinde geçersiz hale gelecektir.
+
+Bu e-postayı siz talep etmediyseniz güvenle göz ardı edebilirsiniz.
+
+Sorularınız için bizimle iletişime geçebilirsiniz.
+
+© 2025 feast. Tüm hakları saklıdır.
