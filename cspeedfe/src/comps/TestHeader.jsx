@@ -79,7 +79,7 @@ const TestHeader = () => {
                 İletişim
               </button>
               <button 
-                onClick={() => navigateTo('/login')}
+                onClick={() => navigateTo('/dash')}
                 className="bg-orange-600 text-white font-medium px-4 py-2 text-sm rounded-md hover:bg-orange-700 hover:scale-110 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-gray-900 focus:bg-orange-700 transition-all duration-200"
               >
                 Giriş Yap
@@ -120,7 +120,7 @@ const TestHeader = () => {
               İletişim
             </button>
             <button 
-              onClick={() => navigateTo('/login')}
+              onClick={() => navigateTo('/dash')}
               className="block w-full text-left px-3 py-2 rounded-md text-base font-medium bg-orange-600 text-white hover:bg-orange-700 hover:scale-105 hover:pl-4 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all duration-200"
             >
               Giriş Yap

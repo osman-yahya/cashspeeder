@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
+
 import { 
   Search, 
   Settings, 
@@ -19,8 +21,10 @@ import {
   selectUser, 
   selectUserFullName, 
   selectUserEmail,
-  logoutUser 
-} from '../../store/userSlice.jsx'; // Adjust import path as needed
+  selectIsAuthenticated,
+  logoutUser,
+  getUserInfo
+} from '../../store/userSlice.jsx';
 import MarketService from '../../bridge/MarketService.jsx'; // Adjust import path as needed
 
 // General Display Component for Stock Details
@@ -110,6 +114,8 @@ const StockDisplayComponent = ({ stockData, onBack }) => {
 };
 
 const Dashboard = () => {
+  const navigate = useNavigate();
+
   const dispatch = useDispatch();
   const user = useSelector(selectUser);
   const userFullName = useSelector(selectUserFullName);
@@ -124,7 +130,8 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [selectedStock, setSelectedStock] = useState(null);
-
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  
   useEffect(() => {
     fetchMarketData();
   }, []);
@@ -132,20 +139,53 @@ const Dashboard = () => {
   useEffect(() => {
     filterData();
   }, [searchTerm, marketData]);
+  // Replace the useEffect auth check section in your Dashboard component with this:
 
-  const fetchMarketData = async () => {
-    try {
-      setLoading(true);
-      const data = await MarketService.all();
-      setMarketData(data);
-      setFilteredData(data);
-    } catch (error) {
-      console.error('Error fetching market data:', error);
-    } finally {
-      setLoading(false);
+useEffect(() => {
+  const checkAuth = async () => {
+    // If we have a persisted auth state, verify it's still valid
+    if (isAuthenticated && user) {
+      try {
+        // Optionally verify the session is still valid with the backend
+        await dispatch(getUserInfo()).unwrap();
+      } catch (error) {
+        // Session expired or invalid, clear state and redirect
+        console.error('Session validation failed:', error);
+        dispatch(logoutUser());
+        navigate('/login', { replace: true });
+      }
+    } else {
+      // No auth state, redirect to login
+      navigate('/login', { replace: true });
     }
   };
+  
+  checkAuth();
+}, [dispatch, navigate]); // Remove isAuthenticated and user from dependencies
 
+// Remove the second useEffect that redirects based on isAuthenticated
+// It's redundant and causes issues
+useEffect(() => {
+  if (!isAuthenticated) {
+    navigate('/login', { replace: true });
+  }
+}, [isAuthenticated, navigate]);
+  const fetchMarketData = async () => {
+  try {
+    setLoading(true);
+    const data = await MarketService.all();
+    setMarketData(data);
+    setFilteredData(data);
+  } catch (error) {
+    console.error('Error fetching market data:', error);
+    // If unauthorized, dispatch logout which will trigger redirect via useEffect
+    if (error.response?.status === 401 || error.response?.status === 403) {
+      dispatch(logoutUser());
+    }
+  } finally {
+    setLoading(false);
+  }
+};
   const filterData = () => {
     if (!searchTerm.trim()) {
       setFilteredData(marketData);
@@ -217,9 +257,21 @@ const Dashboard = () => {
     setSelectedStock(null);
   };
 
-  const handleLogout = () => {
-    dispatch(logoutUser());
-  };
+  
+const handleLogout = async () => {
+  try {
+    await dispatch(logoutUser()).unwrap();
+    // Clear persisted state
+    persistor.purge();
+    // Navigate to login
+    navigate('/login', { replace: true });
+  } catch (error) {
+    console.error('Logout error:', error);
+    // Even if logout fails, clear local state and redirect
+    persistor.purge();
+    navigate('/login', { replace: true });
+  }
+};
 
   const handleSettings = () => {
     window.location.href = '/dash/settings';

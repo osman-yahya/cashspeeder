@@ -98,7 +98,11 @@ const authSlice = createSlice({
         state.user[field] = value
       }
     },
-    
+    markAuthenticationFailed: (state) => {
+    state.user = null
+    state.isAuthenticated = false
+    state.error = 'Authentication required'
+    },
     // Reset auth state
     resetAuth: () => initialState
   },
@@ -125,6 +129,7 @@ const authSlice = createSlice({
         state.error = action.payload
         state.successMessage = null
       })
+      
     
     // Login cases
     builder
@@ -166,7 +171,7 @@ const authSlice = createSlice({
         state.user = null
         state.isAuthenticated = false
       })
-    
+      
     // Logout cases
     builder
       .addCase(logoutUser.pending, (state) => {
@@ -195,7 +200,8 @@ export const {
   clearMessages,
   setUser,
   updateUserField,
-  resetAuth
+  resetAuth,
+  markAuthenticationFailed 
 } = authSlice.actions
 
 // Selectors
