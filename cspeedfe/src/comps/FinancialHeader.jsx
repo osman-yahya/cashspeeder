@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, TrendingUp, TrendingDown } from 'lucide-react';
 
 const FinancialHeader = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -16,25 +16,55 @@ const FinancialHeader = () => {
   }, []);
 
   // Navigation items with their respective routes
+
   const navigationItems = [
-    { name: 'Analytics', href: '/analytics', hasDropdown: true },
-    { name: 'Predictions', href: '/predictions' },
-    { name: 'Reports', href: '/reports', hasDropdown: true },
-    { name: 'Platform', href: '/platform' }
+    { name: 'About', href: '/about' },
+    { name: 'Support', href: '/support' },
+    { name: 'Reports', href: '/reports' },
+    { name: 'Analytics', href: '/analytics', hasDropdown: true, dropdownItems: [
+        { name: 'AI Analysis', href: '/analytics/ai-predictions' },
+        { name: 'Comparative Analysis', href: '/analytics/comparative' },
+        { name: 'Fundamental Analysis', href: '/analytics/fundamental' },
+        { name: 'Portfolio Analysis', href: '/analytics/portfolio' },
+        { name: 'Sentiment Analysis', href: '/analytics/sentiment' },
+        { name: 'Technical Analysis', href: '/analytics/technical' },
+      ],
+    },
+  ];
+
+  // Market data for ticker
+  const marketData = [
+    { symbol: 'S&P 500', value: '4,917', change: '+0.85%', isPositive: true },
+    { symbol: 'DOW', value: '38,231', change: '+0.41%', isPositive: true },
+    { symbol: 'NASDAQ', value: '15,481', change: '+1.12%', isPositive: true },
+    { symbol: 'BIST 100', value: '9,847', change: '+2.34%', isPositive: true },
+    { symbol: 'BIST 30', value: '10,234', change: '+1.87%', isPositive: true },
+    { symbol: 'GOLD (oz)', value: '$2,146', change: '-0.12%', isPositive: false },
+    { symbol: 'SILVER (oz)', value: '$25.43', change: '+0.34%', isPositive: true },
+    { symbol: 'OIL (bbl)', value: '$78.92', change: '-0.56%', isPositive: false },
+    { symbol: 'USD/TRY', value: '₺34.28', change: '+0.15%', isPositive: true },
+    { symbol: 'USD/EUR', value: '€0.93', change: '+0.02%', isPositive: true },
+    { symbol: 'GBP/USD', value: '$1.27', change: '-0.08%', isPositive: false },
+    { symbol: 'USD/JPY', value: '¥149.85', change: '+0.21%', isPositive: true },
+    { symbol: 'BTC', value: '$68,530', change: '+1.3%', isPositive: true },
+    { symbol: 'ETH', value: '$3,842', change: '+2.1%', isPositive: true },
+    { symbol: 'BNB', value: '$612', change: '+0.87%', isPositive: true },
+    { symbol: 'SOL', value: '$178', change: '+3.45%', isPositive: true },
+    { symbol: 'AAPL', value: '$189.43', change: '+1.23%', isPositive: true },
+    { symbol: 'TSLA', value: '$242.84', change: '-0.45%', isPositive: false },
+    { symbol: 'MSFT', value: '$415.26', change: '+0.67%', isPositive: true },
+    { symbol: 'GOOGL', value: '$141.80', change: '+0.92%', isPositive: true },
   ];
 
   // Handle navigation
   const handleNavigation = (href) => {
-    // You can replace this with your preferred navigation method
-    // For example, using React Router: navigate(href)
     console.log(`Navigating to: ${href}`);
-    window.location.href = href; // Simple navigation - replace with your router
+    window.location.href = href;
   };
 
-  const handleAccessPlatform = () => {
-    // Handle platform access - could be login redirect or dashboard
-    console.log('Accessing platform...');
-    window.location.href = '/login'; // Replace with your platform access logic
+  const handleAuthAction = () => {
+    console.log('Opening authentication...');
+    window.location.href = '/login';
   };
 
   return (
@@ -70,18 +100,15 @@ const FinancialHeader = () => {
             >
               {/* Logo Container - Enhanced glass effect */}
               <div className="w-11 h-11 rounded-xl bg-white/5 backdrop-blur-xl border border-white/10 flex items-center justify-center overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg shadow-black/20">
-                {/* Replace this div with your actual logo image */}
                 <img 
-                  src="/your-logo.png" // Replace with your logo path
+                  src="/your-logo.png"
                   alt="FinanceAI Logo"
                   className="w-full h-full object-contain"
                   onError={(e) => {
-                    // Fallback if logo doesn't load - you can remove this
                     e.target.style.display = 'none';
                     e.target.nextSibling.style.display = 'block';
                   }}
                 />
-                {/* Fallback placeholder - remove this once you have your logo */}
                 <div className="w-7 h-7 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-lg flex items-center justify-center text-slate-900 font-bold text-sm shadow-lg">
                   AI
                 </div>
@@ -119,33 +146,38 @@ const FinancialHeader = () => {
 
                   {/* Enhanced Dropdown */}
                   {item.hasDropdown && (
-                    <div className="absolute top-full left-0 mt-2 w-48 bg-slate-900/30 backdrop-blur-3xl rounded-2xl border border-white/10 shadow-2xl shadow-black/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50"
+                    <div className="absolute top-full left-0 mt-2 w-56 bg-slate-900/30 backdrop-blur-3xl rounded-2xl border border-white/10 shadow-2xl shadow-black/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50"
                          style={{
                            backdropFilter: 'blur(40px) saturate(180%)',
                            WebkitBackdropFilter: 'blur(40px) saturate(180%)',
                          }}>
                       <div className="p-2">
-                        <div className="px-4 py-3 text-slate-300/80 text-sm border-b border-white/10 drop-shadow-sm">
-                          {item.name} Options
+                        <div className="px-4 py-3 text-slate-300/80 text-sm border-b border-white/10 drop-shadow-sm font-semibold">
+                          {item.name}
                         </div>
-                        <button className="w-full text-left px-4 py-2.5 text-slate-200/90 hover:text-white hover:bg-white/5 rounded-xl transition-all duration-200 text-sm backdrop-blur-xl">
-                          View All
-                        </button>
-                        <button className="w-full text-left px-4 py-2.5 text-slate-200/90 hover:text-white hover:bg-white/5 rounded-xl transition-all duration-200 text-sm backdrop-blur-xl">
-                          Recent
-                        </button>
+                        {item.dropdownItems ? (
+                          item.dropdownItems.map((dropdownItem) => (
+                            <button 
+                              key={dropdownItem.name}
+                              onClick={() => handleNavigation(dropdownItem.href)}
+                              className="w-full text-left px-4 py-2.5 text-slate-200/90 hover:text-white hover:bg-white/5 rounded-xl transition-all duration-200 text-sm backdrop-blur-xl"
+                            >
+                              {dropdownItem.name}
+                            </button>
+                          ))
+                        ) : null}
                       </div>
                     </div>
                   )}
                 </motion.div>
               ))}
 
-              {/* Enhanced Access Platform Button */}
+              {/* Enhanced Sign Up / Login Button */}
               <motion.button
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7 }}
-                onClick={handleAccessPlatform}
+                onClick={handleAuthAction}
                 className="ml-6 bg-white/5 hover:bg-white/10 backdrop-blur-xl border border-white/10 hover:border-white/20 px-6 py-2.5 rounded-xl font-medium text-white transition-all duration-300 hover:shadow-xl hover:shadow-black/30 hover:scale-105 drop-shadow-lg"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
@@ -154,7 +186,7 @@ const FinancialHeader = () => {
                   WebkitBackdropFilter: 'blur(20px) saturate(150%)',
                 }}
               >
-                Access Platform
+                Sign Up / Login
               </motion.button>
             </nav>
 
@@ -192,7 +224,6 @@ const FinancialHeader = () => {
             WebkitBackdropFilter: 'blur(40px) saturate(180%)',
           }}
         >
-          {/* Mobile menu glass overlay */}
           <div className="absolute inset-0 bg-gradient-to-b from-slate-900/20 to-slate-900/30" />
           
           <div className="relative px-4 py-6 space-y-3">
@@ -223,7 +254,7 @@ const FinancialHeader = () => {
               }}
               transition={{ delay: isMenuOpen ? navigationItems.length * 0.1 : 0 }}
               onClick={() => {
-                handleAccessPlatform();
+                handleAuthAction();
                 setIsMenuOpen(false);
               }}
               className="w-full mt-4 bg-white/5 hover:bg-white/10 backdrop-blur-xl border border-white/10 hover:border-white/20 px-4 py-3 rounded-xl font-medium text-white transition-all duration-300 drop-shadow-lg"
@@ -232,14 +263,78 @@ const FinancialHeader = () => {
                 WebkitBackdropFilter: 'blur(20px) saturate(150%)',
               }}
             >
-              Access Platform
+              Sign Up / Login
             </motion.button>
           </div>
         </motion.div>
       </motion.header>
 
-      {/* Header Spacer - prevents content from hiding behind fixed header */}
-      <div className="h-20" />
+      {/* Market Ticker Banner - Below Header */}
+      <motion.div 
+        className="fixed top-[80px] w-full z-[9998] bg-slate-950/40 backdrop-blur-xl border-b border-white/5 overflow-hidden"
+        initial={{ opacity: 1, y: 0 }}
+        animate={{ 
+          opacity: scrolled ? 0 : 1,
+          y: scrolled ? -20 : 0
+        }}
+        transition={{ duration: 0.3 }}
+        style={{
+          backdropFilter: 'blur(30px) saturate(150%)',
+          WebkitBackdropFilter: 'blur(30px) saturate(150%)',
+          pointerEvents: scrolled ? 'none' : 'auto'
+        }}>
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/20 via-transparent to-slate-900/20" />
+        
+        <div className="relative flex whitespace-nowrap py-2.5">
+          {/* First set of market data */}
+          <motion.div
+            className="flex items-center space-x-8 px-8"
+            animate={{ x: [0, -1920] }}
+            transition={{
+              duration: 40,
+              repeat: Infinity,
+              ease: "linear"
+            }}
+          >
+            {[...marketData, ...marketData, ...marketData, ...marketData].map((item, index) => (
+              <div 
+                key={index}
+                className="flex items-center space-x-2 px-4 py-1.5 rounded-lg bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all duration-300 cursor-pointer group"
+              >
+                <span className="text-slate-300 font-semibold text-sm drop-shadow-sm group-hover:text-white transition-colors">
+                  {item.symbol}
+                </span>
+                <span className="text-white font-bold text-sm drop-shadow-sm">
+                  {item.value}
+                </span>
+                <span className={`flex items-center text-sm font-bold ${
+                  item.isPositive ? 'text-emerald-400' : 'text-red-400'
+                } drop-shadow-sm`}>
+                  {item.isPositive ? (
+                    <TrendingUp className="w-3 h-3 mr-0.5" />
+                  ) : (
+                    <TrendingDown className="w-3 h-3 mr-0.5" />
+                  )}
+                  {item.change}
+                </span>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </motion.div>
+
+      {/* Header + Ticker Spacer - prevents content from hiding behind fixed elements */}
+      <div className="h-[130px]" />
+
+      {/* Demo Content */}
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8">
+        <div className="max-w-4xl mx-auto">
+          <h1 className="text-4xl font-bold text-white mb-4">Welcome to FinanceAI</h1>
+          <p className="text-slate-300 text-lg">
+            Your advanced financial prediction engine with real-time market data.
+          </p>
+        </div>
+      </div>
     </>
   );
 };

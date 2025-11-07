@@ -2,6 +2,19 @@ import './App.css'
 import { Routes, Route , useLocation} from 'react-router'
 import MainPage from './pages/MainPage'
 import NotFound from './pages/NotFound'
+import About from './pages/About'
+import Support from './pages/Support'
+import Reports from './pages/Reports'
+//analytics part
+import AnalyticsMain from './pages/AnalyticsMain'
+//subparts
+import AiPredictions from './pages/analytics/AiPredictions'
+import Comperative from './pages/analytics/Comperative'
+import Fundamental from './pages/analytics/Fundamental'
+import Portfolio from './pages/analytics/Portfolio'
+import Sentiment from './pages/analytics/Sentiment'
+import Technical from './pages/analytics/Technical'
+
 import FinancialHeader from './comps/FinancialHeader'
 import LoginPage from './pages/LoginPage'
 import Dashboard from './pages/dash/Dashboard'
@@ -36,7 +49,17 @@ function App() {
           <Route path='/' element={<MainPage/>}/>
           <Route path='/login' element={<LoginPage/>}/>
           <Route path="/dash" element={<Dashboard />} />
+          <Route path="/about" element={<About />}/>
+          <Route path="/support" element={<Support />}/>
+          <Route path="/reports" element={<Reports />}/>
+          <Route path="/analytics" element={<AnalyticsMain />}/>
 
+          <Route path="/analytics/ai-predictions" element={<AiPredictions />}/>
+          <Route path="/analytics/comparative" element={<Comperative />}/>
+          <Route path="/analytics/fundamental" element={<Fundamental />}/>
+          <Route path="/analytics/portfolio" element={<Portfolio />}/>
+          <Route path="/analytics/sentiment" element={<Sentiment />}/>
+          <Route path="/analytics/technical" element={<Technical />}/>
 
           <Route path="*" element={<NotFound />} />
         </Routes>
